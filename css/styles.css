@@ -1,17 +1,21 @@
-/* Atmosfera Café — estilo basado en el documento de marca:
-   carbón oscuro, papel crema, café tostado y serif de alto contraste. */
+/* Atmosfera Café — identidad "Línea continua":
+   grafito, hueso, verde salvia y avena; Playfair Display para títulos
+   y Jost (fina, geométrica, como el trazo del logo) para etiquetas. */
 :root {
-  --ink: #222222;
-  --ink-2: #2c2b29;
-  --paper: #f2f1ec;
-  --paper-2: #e9e6dd;
-  --line: #d6d2c6;
-  --roast: #9a4a26;
-  --muted: #6a665e;
+  --ink: #1f2321;
+  --ink-2: #2a2f2c;
+  --paper: #f3f2ec;
+  --paper-2: #e8e7de;
+  --line: #d3d3c8;
+  --roast: #586a4c; /* salvia oscuro: acento con contraste para texto */
+  --sage: #7c8b6f;
+  --sage-light: #aebb9f;
+  --oat: #c9b79c;
+  --muted: #666a63;
   --white: #fbfaf7;
 
   --display: "Playfair Display", "Didot", Georgia, serif;
-  --label: "Belleza", "Montserrat", sans-serif;
+  --label: "Jost", "Montserrat", sans-serif;
   --body: "Montserrat", system-ui, sans-serif;
 
   --radius: 4px;
@@ -125,7 +129,7 @@ button { font: inherit; cursor: pointer; }
 .hero-swirl {
   position: absolute; width: 1400px; height: 1470px;
   left: 50%; top: 50%; transform: translate(-42%, -46%);
-  color: #2b2a28; pointer-events: none;
+  color: #272c29; pointer-events: none;
 }
 .hero-inner { position: relative; max-width: 620px; }
 .hero h1 {
@@ -358,7 +362,7 @@ body { font-size: 15.5px; letter-spacing: 0.005em; }
   transition: background .4s var(--ease), height .4s var(--ease), border-color .4s;
   border-bottom: 1px solid transparent;
 }
-.topbar.scrolled { height: 64px; background: rgba(28,28,27,.92); backdrop-filter: blur(10px); border-bottom-color: rgba(242,241,236,.08); }
+.topbar.scrolled { height: 64px; background: rgba(26,30,28,.92); backdrop-filter: blur(10px); border-bottom-color: rgba(242,241,236,.08); }
 .nav { gap: 36px; }
 .nav a { font-size: 12px; letter-spacing: 0.26em; opacity: .7; position: relative; padding: 6px 0; transition: opacity .3s; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: currentColor; transition: right .4s var(--ease); }
@@ -539,3 +543,49 @@ html { scroll-padding-top: 64px; }
 .price { font-size: 23px; }
 .quote blockquote { font-size: clamp(27px, 3.9vw, 48px); line-height: 1.25; }
 @media (max-width: 820px) { .drink-name { font-size: 24px; } .brand-word { font-size: 16px; } }
+
+
+/* =========================================================
+   Identidad "Línea continua"
+   ========================================================= */
+.brand-word { font-size: 23px; letter-spacing: 0.01em; }
+.brand-mark { width: 32px; height: 34px; }
+
+.hero-mark { width: 132px; height: 139px; margin: 0 auto 36px; }
+.hero h1 { font-size: clamp(60px, 10.5vw, 136px); letter-spacing: 0.005em; text-indent: 0; line-height: 1; }
+.hero .eyebrow { margin: 26px 0 34px; font-weight: 300; font-size: 13px; letter-spacing: .56em; text-indent: .56em; opacity: .85; color: var(--sage-light); }
+.hero .lede { margin-bottom: 40px; }
+
+/* Etiquetas en Jost: finas y muy espaciadas */
+.eyebrow, .nav a, .btn, .bag-btn, .add-btn, .tag, .soon, .step-n, .scroll-cue, .checkout label, .mobile-bag, .footer h3 { font-weight: 400; }
+.nav a { font-size: 12.5px; letter-spacing: .3em; }
+.btn { font-size: 13px; letter-spacing: .3em; }
+.step-n { color: var(--roast); font-size: 12px; }
+.drink-meaning em { color: var(--roast); font-size: 11.5px; letter-spacing: .28em; }
+.size-pick span { font-size: 14px; }
+.tag { font-size: 13px; letter-spacing: .36em; background: var(--ink); }
+
+/* Línea fina con punta redonda, como el trazo del logo */
+.steps li { border-top: 0; position: relative; }
+.steps li::before, .about-grid > div::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 3px; border-radius: 3px; background: var(--sage);
+}
+.about-grid > div { position: relative; border-top: 0 !important; }
+
+.quote { background: #ebe5d8; border-top: 0; }
+.quote .eyebrow { color: var(--roast); }
+.merch .eyebrow { color: var(--sage-light); }
+.soon { border-color: var(--sage); color: var(--sage-light); }
+.torn-photo::before { border-color: rgba(174,187,159,.45); }
+.btn-light:hover, .btn-dark:hover { background: var(--sage); border-color: var(--sage); color: var(--ink); }
+.add-btn.added { background: var(--sage); border-color: var(--sage); color: var(--ink); }
+.footer h3 { color: var(--sage-light); }
+.pay-note { border-left-color: var(--sage); }
+::selection { background: var(--sage); color: var(--ink); }
+
+@media (max-width: 820px) {
+  .brand-word { font-size: 20px; }
+  .hero h1 { font-size: clamp(52px, 15vw, 80px); }
+  .hero .eyebrow { font-size: 11px; letter-spacing: .44em; text-indent: .44em; }
+  .hero-mark { width: 112px; height: 118px; margin-bottom: 28px; }
+}
