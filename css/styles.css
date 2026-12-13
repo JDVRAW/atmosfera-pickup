@@ -589,3 +589,18 @@ html { scroll-padding-top: 64px; }
   .hero .eyebrow { font-size: 11px; letter-spacing: .44em; text-indent: .44em; }
   .hero-mark { width: 112px; height: 118px; margin-bottom: 28px; }
 }
+
+
+/* =========================================================
+   Foto hero por café
+   ========================================================= */
+.drink.has-shot { display: grid; grid-template-columns: 168px 1fr; gap: 28px; align-items: center; }
+.drink-shot { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: #e4ded0; }
+.drink-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.drink.has-shot:hover .drink-shot img { transform: scale(1.04); }
+.drink-body { min-width: 0; }
+@media (max-width: 620px) {
+  .drink.has-shot { grid-template-columns: 1fr; gap: 16px; }
+  .drink-shot { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .drink-shot img { transition: none; } }

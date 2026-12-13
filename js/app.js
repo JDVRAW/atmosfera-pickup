@@ -58,7 +58,9 @@ function changeQty(key, delta) {
 /* ---------------- Menú ---------------- */
 function renderMenu() {
   $("[data-coffees]").innerHTML = COFFEES.map((c) => `
-    <li class="drink">
+    <li class="drink${c.image ? " has-shot" : ""}">
+      ${c.image ? `<figure class="drink-shot"><img src="${esc(c.image)}" alt="${esc(c.imageAlt || `${c.name}, ${c.drink}`)}" width="800" height="1000" loading="lazy" decoding="async" /></figure>` : ""}
+      <div class="drink-body">
       <div class="drink-head">
         <h3><span class="drink-name">${esc(c.name)}</span> <span class="drink-kind">"${esc(c.drink)}"</span></h3>
         <span class="drink-leader" aria-hidden="true"></span>
@@ -75,6 +77,7 @@ function renderMenu() {
             </label>`).join("")}
         </fieldset>
         <button class="add-btn" type="button" data-add-coffee="${c.id}" aria-label="Agregar ${esc(c.name)}">Agregar</button>
+      </div>
       </div>
     </li>`).join("");
 
