@@ -64,7 +64,7 @@ function renderMenu() {
         <span class="drink-leader" aria-hidden="true"></span>
         <span class="price" data-price-for="${c.id}">${money(minPrice)}</span>
       </div>
-      <p class="drink-meaning">(${esc(c.meaning)}) · ${esc(c.description)}</p>
+      <p class="drink-meaning"><em>${esc(c.meaning)}</em>${esc(c.description)}</p>
       <div class="drink-actions">
         <fieldset class="size-pick">
           <legend>Tamaño de ${esc(c.name)}</legend>
@@ -83,7 +83,7 @@ function renderMenu() {
       <span class="name">${esc(p.name)}</span>
       <span class="leader" aria-hidden="true"></span>
       <span class="price">${money(p.price)}</span>
-      <button class="add-btn" type="button" data-add-pastry="${p.id}" aria-label="Agregar ${esc(p.name)}">Agregar</button>
+      <button class="add-btn" type="button" data-add-pastry="${p.id}" aria-label="Agregar ${esc(p.name)}">+</button>
     </li>`).join("");
 
   $("[data-size-list]").innerHTML = SIZES.map((s) => `
@@ -109,10 +109,11 @@ function renderMenu() {
   });
 }
 function flash(btn) {
+  const original = btn.dataset.label || (btn.dataset.label = btn.textContent);
   btn.classList.add("added");
-  btn.textContent = "Agregado ✓";
+  btn.textContent = original === "+" ? "✓" : "Agregado ✓";
   clearTimeout(btn._t);
-  btn._t = setTimeout(() => { btn.classList.remove("added"); btn.textContent = "Agregar"; }, 1100);
+  btn._t = setTimeout(() => { btn.classList.remove("added"); btn.textContent = original; }, 1100);
 }
 
 /* ---------------- Panel del pedido ---------------- */
@@ -274,3 +275,20 @@ $("[data-year]").textContent = new Date().getFullYear();
 
 renderMenu();
 renderBag();
+
+/* Barra superior sólida al bajar */
+const topbar = $(".topbar");
+const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 40);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* Aparición suave de secciones */
+const reveals = $$(".reveal");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("in"));
+}
