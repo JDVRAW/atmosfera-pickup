@@ -10,7 +10,7 @@
   --muted: #6a665e;
   --white: #fbfaf7;
 
-  --display: "Bodoni Moda", "Didot", Georgia, serif;
+  --display: "Playfair Display", "Didot", Georgia, serif;
   --label: "Belleza", "Montserrat", sans-serif;
   --body: "Montserrat", system-ui, sans-serif;
 
@@ -530,3 +530,12 @@ html { scroll-padding-top: 64px; }
 .hero-inner { max-width: 1100px; }
 .hero h1 { font-size: clamp(48px, 9.4vw, 124px); white-space: nowrap; }
 .hero .lede { max-width: 460px; }
+
+/* Ajustes para Playfair Display (más ancha que la anterior) */
+.hero h1 { font-size: clamp(34px, 8.4vw, 112px); letter-spacing: 0.14em; text-indent: 0.14em; }
+.display { letter-spacing: -0.005em; }
+.brand-word { font-size: 18px; letter-spacing: 0.2em; }
+.drink-name { font-size: 29px; }
+.price { font-size: 23px; }
+.quote blockquote { font-size: clamp(27px, 3.9vw, 48px); line-height: 1.25; }
+@media (max-width: 820px) { .drink-name { font-size: 24px; } .brand-word { font-size: 16px; } }
