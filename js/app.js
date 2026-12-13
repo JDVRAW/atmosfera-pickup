@@ -58,14 +58,14 @@ function changeQty(key, delta) {
 /* ---------------- Menú ---------------- */
 function renderMenu() {
   $("[data-coffees]").innerHTML = COFFEES.map((c) => `
-    <article class="coffee">
-      <div class="coffee-top">
-        <h3>${esc(c.name)}</h3>
+    <li class="drink">
+      <div class="drink-head">
+        <h3><span class="drink-name">${esc(c.name)}</span> <span class="drink-kind">"${esc(c.drink)}"</span></h3>
+        <span class="drink-leader" aria-hidden="true"></span>
         <span class="price" data-price-for="${c.id}">${money(minPrice)}</span>
       </div>
-      <p class="kind">${esc(c.drink)} · ${esc(c.meaning)}</p>
-      <p class="desc">${esc(c.description)}</p>
-      <div class="coffee-actions">
+      <p class="drink-meaning">(${esc(c.meaning)}) · ${esc(c.description)}</p>
+      <div class="drink-actions">
         <fieldset class="size-pick">
           <legend>Tamaño de ${esc(c.name)}</legend>
           ${SIZES.map((s, i) => `
@@ -74,19 +74,20 @@ function renderMenu() {
               <span aria-hidden="true">${esc(s.short)}</span>
             </label>`).join("")}
         </fieldset>
-        <button class="add-btn" type="button" data-add-coffee="${c.id}">Agregar</button>
+        <button class="add-btn" type="button" data-add-coffee="${c.id}" aria-label="Agregar ${esc(c.name)}">Agregar</button>
       </div>
-    </article>`).join("");
+    </li>`).join("");
 
   $("[data-pastries]").innerHTML = PASTRIES.map((p) => `
     <li>
       <span class="name">${esc(p.name)}</span>
+      <span class="leader" aria-hidden="true"></span>
       <span class="price">${money(p.price)}</span>
       <button class="add-btn" type="button" data-add-pastry="${p.id}" aria-label="Agregar ${esc(p.name)}">Agregar</button>
     </li>`).join("");
 
   $("[data-size-list]").innerHTML = SIZES.map((s) => `
-    <li><span class="name">${esc(s.label)}</span><span class="price">${money(s.price)}</span></li>`).join("");
+    <li><span class="name">${esc(s.label)}</span><span class="leader" aria-hidden="true"></span><span class="price">${money(s.price)}</span></li>`).join("");
 
   document.addEventListener("change", (e) => {
     const m = e.target.name && e.target.name.match(/^size-(.+)$/);

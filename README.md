@@ -15,6 +15,10 @@ python3 -m http.server 8000
 
 Al enviar el pedido se abre WhatsApp con un mensaje listo (código de pedido, nombre, teléfono, hora de recogida, artículos, total y notas) dirigido al número del café. El cliente solo toca "Enviar".
 
+## Recursos visuales
+
+Las ilustraciones (`assets/ill/`), la foto del café (`assets/cafe-hacienda.webp`) y el logo (`assets/logo.svg`) salen del documento de marca "Atmósfera Café" (PDF hecho en Canva) y de la imagen oficial del logo.
+
 ## Qué editar
 
 Todo el contenido está en [`js/data.js`](js/data.js):

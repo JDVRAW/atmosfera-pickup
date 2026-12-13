@@ -55,16 +55,19 @@
       <h2 id="steps-title" class="sr-only">Cómo funciona</h2>
       <ol>
         <li>
+          <img class="step-ill" src="assets/ill/beans.webp" alt="" width="378" height="381" loading="lazy" />
           <span class="step-n">01</span>
           <h3>Elige</h3>
           <p>Escoge tu café, el tamaño y algo para acompañar.</p>
         </li>
         <li>
+          <img class="step-ill" src="assets/ill/portafilter.webp" alt="" width="592" height="393" loading="lazy" />
           <span class="step-n">02</span>
           <h3>Ordena</h3>
           <p>Dinos tu nombre y a qué hora pasas. Empezamos a prepararlo.</p>
         </li>
         <li>
+          <img class="step-ill" src="assets/ill/cup.webp" alt="" width="641" height="435" loading="lazy" />
           <span class="step-n">03</span>
           <h3>Recoge y paga</h3>
           <p>Pasa por la barra, di tu nombre y paga en tienda al recoger.</p>
@@ -74,36 +77,53 @@
 
     <section class="menu" id="menu" aria-labelledby="menu-title">
       <svg class="menu-swirl" aria-hidden="true"><use href="#logo" /></svg>
-      <div class="wrap">
-        <h2 id="menu-title" class="display">Nuestro Menú</h2>
-        <p class="section-sub">Cada café lleva el nombre de lo que queremos que encuentres en nuestra atmósfera.</p>
+      <img class="deco deco-leaves-tr" src="assets/ill/leaves-corner.webp" alt="" loading="lazy" />
+      <img class="deco deco-iced" src="assets/ill/iced-coffee.webp" alt="" loading="lazy" />
+      <img class="deco deco-beans" src="assets/ill/beans.webp" alt="" loading="lazy" />
+      <img class="deco deco-leaves-r" src="assets/ill/leaves-edge.webp" alt="" loading="lazy" />
+      <img class="deco deco-bean" src="assets/ill/bean.webp" alt="" loading="lazy" />
+      <img class="deco deco-porta" src="assets/ill/portafilter.webp" alt="" loading="lazy" />
+      <img class="deco deco-cup" src="assets/ill/cup.webp" alt="" loading="lazy" />
+      <img class="deco deco-leaves-bl" src="assets/ill/leaves-bottom.webp" alt="" loading="lazy" />
 
-        <div class="coffee-grid" data-coffees></div>
+      <div class="wrap menu-wrap">
+        <h2 id="menu-title" class="display menu-title">Nuestro Menú</h2>
 
-        <div class="menu-lower">
-          <div class="pastries">
-            <h3 class="tag">Pastries</h3>
-            <ul class="pastry-list" data-pastries></ul>
+        <div class="menu-top">
+          <div class="menu-col-art" aria-hidden="true"></div>
+          <div>
+            <ul class="drink-list" data-coffees></ul>
+            <div class="sizes">
+              <h3 class="tag">Coffee Size</h3>
+              <ul class="size-list" data-size-list></ul>
+              <p class="fine">Mismo precio para todos nuestros cafés.</p>
+            </div>
           </div>
-          <aside class="sizes" aria-labelledby="sizes-title">
-            <h3 class="tag" id="sizes-title">Coffee Size</h3>
-            <ul class="size-list" data-size-list></ul>
-            <p class="fine">Mismo precio para todos nuestros cafés.</p>
-          </aside>
+        </div>
+
+        <div class="pastries">
+          <h3 class="tag">Pastries</h3>
+          <ul class="pastry-list" data-pastries></ul>
         </div>
       </div>
     </section>
 
     <section class="merch" id="merch" aria-labelledby="merch-title">
-      <div class="wrap merch-inner">
-        <p class="eyebrow">Merch</p>
-        <h2 id="merch-title" class="display">Lleva la atmósfera contigo</h2>
-        <p>Muy pronto podrás ordenar nuestra merch junto con tu café y recogerla en tienda.</p>
-        <span class="soon">Próximamente</span>
+      <div class="wrap merch-grid">
+        <div class="merch-copy">
+          <p class="eyebrow">Merch · Hacienda Tres Picachos</p>
+          <h2 id="merch-title" class="display">Lleva la atmósfera contigo</h2>
+          <p>Muy pronto podrás ordenar nuestra merch junto con tu café y recogerla en tienda.</p>
+          <span class="soon">Próximamente</span>
+        </div>
+        <figure class="torn-photo">
+          <img src="assets/cafe-hacienda.webp" alt="Bolsa de café sobre una piedra con granos de café alrededor" width="1000" height="1167" loading="lazy" />
+        </figure>
       </div>
     </section>
 
     <section class="about" id="nosotros" aria-labelledby="about-title">
+      <img class="deco deco-about-leaves" src="assets/ill/leaves-corner.webp" alt="" loading="lazy" />
       <div class="wrap about-grid">
         <div>
           <h2 id="about-title" class="display">Nuestra Visión</h2>
