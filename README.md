@@ -1,1 +1,31 @@
-# Atmosfera Cafe – pickup app, reiniciando
+# Atmosfera Café · Ordena y recoge
+
+Landing page donde los clientes ordenan su café para recoger. El pago se hace en tienda al recoger.
+
+Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni compilación), así que se puede publicar en cualquier hosting estático (GitHub Pages, Netlify, Cloudflare Pages…).
+
+## Cómo verlo en tu computadora
+
+```bash
+python3 -m http.server 8000
+# abre http://localhost:8000
+```
+
+## Cómo llegan los pedidos
+
+Al enviar el pedido se abre WhatsApp con un mensaje listo (código de pedido, nombre, teléfono, hora de recogida, artículos, total y notas) dirigido al número del café. El cliente solo toca "Enviar".
+
+## Qué editar
+
+Todo el contenido está en [`js/data.js`](js/data.js):
+
+- `CAFE.whatsapp`: número que recibe los pedidos (**provisional**).
+- `CAFE.address` y `CAFE.hours`: dirección y horario (**provisionales**).
+- `SIZES`: precios de los cafés por tamaño ($5 / $8 / $10).
+- `COFFEES` y `PASTRIES`: menú. Los precios de los pastries vienen del PDF y están por confirmar.
+
+## Pendiente
+
+- Dirección, horario y número de WhatsApp.
+- Merch: la sección está como "Próximamente".
+- Confirmar precios de los pastries y las descripciones de los cafés.
