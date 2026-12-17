@@ -6,7 +6,7 @@
  * `products`, `modifier_groups` and `merch_variants` tables (see /supabase).
  * Staff can change availability, prices and stock from /admin at any time.
  */
-import type { CoffeeProduct, MerchProduct, ModifierGroup, ModifierGroupId, Localized, CoffeeCategory, MerchCategory } from "../types";
+import type { Art, CoffeeProduct, MerchProduct, ModifierGroup, ModifierGroupId, Localized, CoffeeCategory, MerchCategory } from "../types";
 
 const L = (en: string, es: string): Localized => ({ en, es });
 
@@ -432,6 +432,9 @@ function variants(prefix: string, colors: string[], sizes: string[], stock: (c: 
   return colors.flatMap((c) => sizes.map((s) => ({ sku: `${prefix}-${c}-${s}`.toUpperCase(), color: c, size: s, stock: stock(c, s) })));
 }
 
+/** Campaign still for the top of the Shop (tee, hoodie and cap together). */
+export const SHOP_HERO: Art = { kind: "tee", tone: "bone", photo: "/photos/merch/collection.webp" };
+
 export const MERCH: MerchProduct[] = [
   {
     id: "m-heavy-tee",
@@ -444,17 +447,17 @@ export const MERCH: MerchProduct[] = [
     care: L("Cold wash inside out. Dry flat. Do not tumble.", "Lavar en frío al revés. Secar en plano. No usar secadora."),
     price: 5800,
     colors: [
-      { id: "bone", label: L("Bone", "Hueso"), swatch: "#F3F2EC" },
       { id: "graphite", label: L("Graphite", "Grafito"), swatch: "#1F2321" },
+      { id: "bone", label: L("Bone", "Hueso"), swatch: "#F3F2EC" },
       { id: "stone", label: L("Stone", "Piedra"), swatch: "#B8B3AA" },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     sizeGuide: TEE_GUIDE,
-    variants: variants("tee", ["bone", "graphite", "stone"], ["XS", "S", "M", "L", "XL"], (c, s) => (c === "stone" && s === "XL" ? 0 : s === "M" ? 3 : 12)),
+    variants: variants("tee", ["graphite", "bone", "stone"], ["XS", "S", "M", "L", "XL"], (c, s) => (c === "stone" && s === "XL" ? 0 : s === "M" ? 3 : 12)),
     gallery: [
-      { kind: "tee", tone: "bone", accent: "#F3F2EC" },
-      { kind: "tee", tone: "stone", accent: "#1F2321" },
-      { kind: "tee", tone: "taupe", accent: "#B8B3AA" },
+      { kind: "tee", tone: "graphite", photo: "/photos/merch/tee-front.webp" },
+      { kind: "tee", tone: "graphite", photo: "/photos/merch/tee-detail.webp" },
+      { kind: "tee", tone: "graphite", photo: "/photos/merch/tee-wordmark.webp" },
     ],
     isNew: true,
     available: true,
@@ -470,15 +473,15 @@ export const MERCH: MerchProduct[] = [
     care: L("Cold wash. Reshape and dry flat.", "Lavar en frío. Secar en plano."),
     price: 11800,
     colors: [
+      { id: "bone", label: L("Bone", "Hueso"), swatch: "#E4DCCD" },
       { id: "graphite", label: L("Graphite", "Grafito"), swatch: "#1F2321" },
-      { id: "taupe", label: L("Taupe", "Topo"), swatch: "#958B7F" },
     ],
     sizes: ["S", "M", "L", "XL"],
     sizeGuide: TEE_GUIDE.slice(1),
-    variants: variants("hood", ["graphite", "taupe"], ["S", "M", "L", "XL"], (c, s) => (c === "taupe" && s === "S" ? 2 : 8)),
+    variants: variants("hood", ["bone", "graphite"], ["S", "M", "L", "XL"], (c, s) => (c === "bone" && s === "S" ? 2 : 8)),
     gallery: [
-      { kind: "hoodie", tone: "stone", accent: "#1F2321" },
-      { kind: "hoodie", tone: "bone", accent: "#958B7F" },
+      { kind: "hoodie", tone: "bone", photo: "/photos/merch/hoodie-front.webp" },
+      { kind: "hoodie", tone: "bone", photo: "/photos/merch/hoodie-detail.webp" },
     ],
     available: true,
   },
@@ -493,12 +496,12 @@ export const MERCH: MerchProduct[] = [
     care: L("Spot clean only.", "Limpiar solo en seco."),
     price: 4200,
     colors: [
-      { id: "bone", label: L("Bone", "Hueso"), swatch: "#F3F2EC" },
       { id: "graphite", label: L("Graphite", "Grafito"), swatch: "#1F2321" },
+      { id: "bone", label: L("Bone", "Hueso"), swatch: "#F3F2EC" },
     ],
     sizes: ["One size"],
-    variants: variants("cap", ["bone", "graphite"], ["One size"], () => 20),
-    gallery: [{ kind: "cap", tone: "taupe", accent: "#F3F2EC" }, { kind: "cap", tone: "bone", accent: "#1F2321" }],
+    variants: variants("cap", ["graphite", "bone"], ["One size"], () => 20),
+    gallery: [{ kind: "cap", tone: "graphite", photo: "/photos/merch/cap-front.webp" }, { kind: "cap", tone: "graphite", photo: "/photos/merch/cap-detail.webp" }],
     available: true,
   },
   {

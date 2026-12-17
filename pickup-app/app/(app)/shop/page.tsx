@@ -6,7 +6,7 @@ import { MerchCard } from "@/components/product";
 import { BagIconLink } from "@/components/shell";
 import { Chip, Empty, ImageReveal } from "@/components/ui";
 import { useData, useT } from "@/lib/client/app";
-import { MERCH_CATEGORIES } from "@/lib/config/catalog";
+import { MERCH_CATEGORIES, SHOP_HERO } from "@/lib/config/catalog";
 import type { MerchCategory } from "@/lib/types";
 
 export default function ShopPage() {
@@ -26,7 +26,7 @@ export default function ShopPage() {
 
       {category === "all" && hero && (
         <Link href={`/shop/${hero.slug}`} className="block" aria-label={l(hero.name)}>
-          <ImageReveal><ProductArt art={hero.gallery[0]} ratio="4/5" priority /></ImageReveal>
+          <ImageReveal><ProductArt art={SHOP_HERO} ratio="4/5" priority /></ImageReveal>
           <div className="px-6 pb-4 pt-6">
             <p className="t-label text-ink-3">{t("The Atelier collection", "Colección Atelier")}</p>
             <p className="t-title mt-2">{t("Objects for the everyday ritual.", "Objetos para el ritual diario.")}</p>
