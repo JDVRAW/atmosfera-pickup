@@ -22,7 +22,7 @@ interface Db {
   giftCards: GiftCard[];
 }
 
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 export function hashPassword(password: string, salt = randomBytes(16).toString("hex")) {
   return `${salt}:${scryptSync(password, salt, 32).toString("hex")}`;

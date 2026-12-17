@@ -109,11 +109,15 @@ Tokens live in `app/globals.css`; shared components in `components/`.
 
 ### Photography
 
-No campaign photography was supplied, so each product is shown as an art-directed studio still
-drawn in code (`components/art.tsx`). To use a real photograph, add the file under
-`public/photos/` and set `art.photo` on the product in `lib/config/catalog.ts` (or in the
-`products.data` column once on Supabase). The Featured Origin image reuses the brand's own
-coffee-bag photograph from the landing page.
+The tee, hoodie and cap use the brand's supplied product photography (`public/photos/merch/`),
+and the Shop header uses the group still (`SHOP_HERO` in `lib/config/catalog.ts`). Every other
+product is shown as an art-directed studio still drawn in code (`components/art.tsx`). To use a
+real photograph, add the file under `public/photos/` and set `art.photo` on the product in
+`lib/config/catalog.ts` (or in the `products.data` column once on Supabase). The Featured Origin
+image reuses the brand's own coffee-bag photograph from the landing page.
+
+The supplied photos show one colour of each piece (Graphite tee, Bone hoodie, Graphite cap), so
+those are the default colours; the other colours reuse the same photos until they are shot.
 
 ---
 

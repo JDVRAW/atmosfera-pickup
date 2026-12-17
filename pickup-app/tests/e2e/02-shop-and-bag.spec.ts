@@ -35,6 +35,7 @@ test.describe("Merchandise and the shared bag", () => {
 
     await addDrink(page, "cold-brew");
     await open(page, "/shop/heavyweight-oversized-tee");
+    await page.getByRole("radio", { name: "Bone" }).click();
     await page.getByRole("radio", { name: "L", exact: true }).click();
     await page.getByRole("radio", { name: /Ship to me/ }).click();
     await page.getByRole("button", { name: /^Add to bag/ }).click();
